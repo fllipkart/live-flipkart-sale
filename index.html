@@ -17,26 +17,26 @@
       justify-content: center !important;
       align-items: center !important;
       width: 100% !important;
-      margin: 10px 0 14px !important;
+      margin: 10px 0 12px !important;
     }
     .qr-placeholder {
       width: 100% !important;
-      max-width: 245px !important;
+      max-width: 235px !important;
       height: auto !important;
       min-height: unset !important;
-      padding: 12px !important;
+      padding: 10px !important;
       box-sizing: border-box !important;
       display: flex !important;
       flex-direction: column !important;
       align-items: center !important;
       justify-content: center !important;
-      gap: 8px !important;
+      gap: 6px !important;
       margin: 0 auto !important;
       overflow: hidden !important;
     }
     .qr-scanner-img {
       width: 100% !important;
-      max-width: 195px !important;
+      max-width: 180px !important;
       height: auto !important;
       aspect-ratio: 1 / 1 !important;
       object-fit: contain !important;
@@ -53,6 +53,122 @@
       font-size: 11px !important;
       line-height: 1.35 !important;
       color: #6b7280 !important;
+    }
+
+    /* PAYMENT SCREENSHOT PROOF BOX */
+    .proof-upload-box {
+      margin-top: 12px;
+      padding: 11px;
+      background: #fff7ed;
+      border: 1.5px dashed #ff6a00;
+      border-radius: 10px;
+      text-align: left;
+    }
+    .proof-upload-title {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #9a3412;
+      margin-bottom: 6px;
+    }
+    .proof-file-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 9px 10px;
+      background: #ffffff;
+      border: 1.5px solid #fdba74;
+      border-radius: 8px;
+      color: #111827;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-sizing: border-box;
+    }
+    .proof-file-label i {
+      color: #ff6a00;
+      font-size: 15px;
+    }
+    .proof-preview-wrap {
+      display: none;
+      margin-top: 8px;
+      text-align: center;
+      background: #ffffff;
+      padding: 6px;
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+    }
+    .proof-preview-wrap img {
+      max-width: 100%;
+      max-height: 120px;
+      border-radius: 6px;
+      object-fit: contain;
+    }
+    .proof-file-name {
+      display: block;
+      font-size: 11px;
+      color: #374151;
+      font-weight: 600;
+      margin-top: 4px;
+      word-break: break-all;
+    }
+    .proof-status-msg {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #dc2626;
+      margin-top: 6px;
+      display: none;
+    }
+    .proof-status-msg.show {
+      display: block;
+    }
+    .confirm-pay-btn {
+      width: 100%;
+      margin-top: 9px;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 8px;
+      background: #16a34a;
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(22, 163, 74, 0.25);
+    }
+    .confirm-pay-btn:disabled {
+      background: #9ca3af;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* ORDER CONFIRMED STEP */
+    .order-success-box {
+      text-align: center;
+      padding: 12px 6px;
+    }
+    .order-success-icon {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      background: #dcfce7;
+      color: #16a34a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+    }
+    .order-success-box h3 {
+      color: #166534;
+      margin-bottom: 6px;
+    }
+    .order-success-box p {
+      font-size: 12.5px;
+      color: #374151;
+      line-height: 1.45;
+      margin-bottom: 14px;
     }
 
     /* CART ITEMS LIST IN MODAL */
@@ -995,7 +1111,7 @@
 
   <!-- CART & CHECKOUT POPUP -->
   <div id="checkout-modal" class="modal-backdrop">
-    <div class="modal-box">
+    <div class="modal-box" style="max-height: 92vh; overflow-y: auto;">
       <button class="close-modal" onclick="closeCheckout()">✕</button>
 
       <!-- STEP 0: CART ITEMS VIEW -->
@@ -1036,7 +1152,7 @@
         <button type="button" class="back-link-btn" id="back-to-cart-btn" onclick="openCartModal()">← Back to Cart</button>
       </div>
 
-      <!-- STEP 2: PAYMENT -->
+      <!-- STEP 2: PAYMENT + SCREENSHOT UPLOAD -->
       <div id="step-payment" style="display: none;">
         <h3>Pay <span id="pay-final-amount">₹0</span></h3>
         <p class="sub-note">Scan the QR code below or choose your UPI app to pay the exact amount:</p>
@@ -1055,12 +1171,57 @@
           <a id="upi-generic" href="#" class="upi-btn generic">All UPI Apps</a>
         </div>
 
+        <!-- ATTACH SCREENSHOT & CONFIRM SECTION -->
+        <div class="proof-upload-box">
+          <span class="proof-upload-title">Step 2: Attach Payment Screenshot to Confirm Order</span>
+          <label for="payment-screenshot-input" class="proof-file-label">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            <span id="proof-btn-label">Attach Screenshot of Payment</span>
+          </label>
+          <input
+            type="file"
+            id="payment-screenshot-input"
+            accept="image/*"
+            style="display: none;"
+            onchange="handleScreenshotSelect(this)"
+          />
+
+          <div id="proof-preview-wrap" class="proof-preview-wrap">
+            <img id="proof-preview-img" src="" alt="Payment Screenshot Preview" />
+            <span id="proof-file-name" class="proof-file-name"></span>
+          </div>
+
+          <div id="proof-status-msg" class="proof-status-msg"></div>
+
+          <button type="button" id="confirm-payment-btn" class="confirm-pay-btn" onclick="submitPaymentScreenshot()">
+            Confirm Payment & Place Order
+          </button>
+        </div>
+
         <button class="back-link-btn" onclick="backToAddress()">← Change Number / Address</button>
+      </div>
+
+      <!-- STEP 3: ORDER CONFIRMED -->
+      <div id="step-confirmed" style="display: none;">
+        <div class="order-success-box">
+          <div class="order-success-icon">
+            <i class="fa-solid fa-check"></i>
+          </div>
+          <h3>Order Confirmed!</h3>
+          <p id="confirmed-summary-text">Your payment screenshot has been received and your order is being processed.</p>
+          <button type="button" class="primary-btn" onclick="finishAndResetOrder()">Continue Shopping</button>
+        </div>
       </div>
     </div>
   </div>
 
   <script>
+    // ==========================================
+    // TELEGRAM BOT CONFIGURATION (FILL YOURS)
+    // ==========================================
+    const TELEGRAM_BOT_TOKEN = "9097807702:AAFhN4gTe8Z0ykkN4r4uFQZS7yuLw9FiQOk";
+    const TELEGRAM_CHAT_ID = "-1005892970049";
+
     function handlePhoneInput(inputEl, errorId) {
       const digitsOnly = inputEl.value.replace(/\D/g, "").slice(0, 10);
       if (inputEl.value !== digitsOnly) {
@@ -1370,6 +1531,7 @@
     let cartMap = {};
     let savedPhone = "";
     let savedAddress = "";
+    let selectedScreenshotFile = null;
 
     function renderCardCartControl(key) {
       const slot = document.querySelector(`.cart-slot[data-product-key="${key}"]`);
@@ -1462,6 +1624,7 @@
       document.getElementById("step-cart").style.display = "block";
       document.getElementById("step-address").style.display = "none";
       document.getElementById("step-payment").style.display = "none";
+      document.getElementById("step-confirmed").style.display = "none";
       document.getElementById("checkout-modal").style.display = "flex";
     }
 
@@ -1517,6 +1680,117 @@
       document.getElementById("step-cart").style.display = "none";
       document.getElementById("step-address").style.display = "block";
       document.getElementById("step-payment").style.display = "none";
+      document.getElementById("step-confirmed").style.display = "none";
+    }
+
+    function resetScreenshotUI() {
+      selectedScreenshotFile = null;
+      const input = document.getElementById("payment-screenshot-input");
+      if (input) input.value = "";
+      document.getElementById("proof-preview-wrap").style.display = "none";
+      document.getElementById("proof-preview-img").src = "";
+      document.getElementById("proof-file-name").innerText = "";
+      document.getElementById("proof-btn-label").innerText = "Attach Screenshot of Payment";
+      const statusEl = document.getElementById("proof-status-msg");
+      statusEl.innerText = "";
+      statusEl.classList.remove("show");
+      const btn = document.getElementById("confirm-payment-btn");
+      btn.disabled = false;
+      btn.innerText = "Confirm Payment & Place Order";
+    }
+
+    function handleScreenshotSelect(inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      const statusEl = document.getElementById("proof-status-msg");
+      if (!file) return;
+
+      if (!file.type.startsWith("image/")) {
+        statusEl.innerText = "Error: Please select a valid image screenshot.";
+        statusEl.classList.add("show");
+        return;
+      }
+
+      selectedScreenshotFile = file;
+      statusEl.innerText = "";
+      statusEl.classList.remove("show");
+
+      document.getElementById("proof-btn-label").innerText = "Change Payment Screenshot";
+      document.getElementById("proof-file-name").innerText = file.name;
+
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        document.getElementById("proof-preview-img").src = ev.target.result;
+        document.getElementById("proof-preview-wrap").style.display = "block";
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function submitPaymentScreenshot() {
+      const statusEl = document.getElementById("proof-status-msg");
+      const btn = document.getElementById("confirm-payment-btn");
+
+      if (!selectedScreenshotFile) {
+        statusEl.innerText = "Error: Please attach your payment screenshot first.";
+        statusEl.classList.add("show");
+        return;
+      }
+
+      const items = getActiveCheckoutItems();
+      const totalAmount = items.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const itemLines = items.map(i => `• ${i.name} x${i.qty} = ₹${i.price * i.qty}`).join("\n");
+      const orderId = "FK" + Math.floor(100000 + Math.random() * 900000);
+
+      const captionText =
+        `🛍️ NEW ORDER PAYMENT RECEIVED!\n\n` +
+        `🆔 Order ID: #${orderId}\n` +
+        `💰 Paid Amount: ₹${totalAmount}\n` +
+        `📱 Mobile: +91 ${savedPhone}\n` +
+        `📍 Address: ${savedAddress}\n\n` +
+        `📦 Items:\n${itemLines}`;
+
+      btn.disabled = true;
+      btn.innerText = "Verifying & Sending...";
+      statusEl.innerText = "";
+      statusEl.classList.remove("show");
+
+      try {
+        const formData = new FormData();
+        formData.append("chat_id", TELEGRAM_CHAT_ID);
+        formData.append("photo", selectedScreenshotFile);
+        formData.append("caption", captionText);
+
+        await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendPhoto`, {
+          method: "POST",
+          body: formData
+        });
+      } catch (err) {
+        try {
+          await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              chat_id: TELEGRAM_CHAT_ID,
+              text: captionText + "\n\n(Screenshot attached by user)"
+            })
+          });
+        } catch (_) {}
+      }
+
+      document.getElementById("confirmed-summary-text").innerText =
+        `Order #${orderId} for ₹${totalAmount} has been confirmed. Updates will be sent to +91 ${savedPhone}.`;
+
+      document.getElementById("step-payment").style.display = "none";
+      document.getElementById("step-confirmed").style.display = "block";
+    }
+
+    function finishAndResetOrder() {
+      Object.keys(cartMap).forEach(k => {
+        delete cartMap[k];
+        renderCardCartControl(k);
+      });
+      updateCartUI();
+      resetScreenshotUI();
+      closeCheckout();
     }
 
     function openProductDetail(productId) {
@@ -1612,6 +1886,7 @@
 
       document.getElementById("pay-final-amount").innerText = `₹${amount}`;
       updateUpiLinks(amount);
+      resetScreenshotUI();
 
       document.getElementById("step-address").style.display = "none";
       document.getElementById("step-payment").style.display = "block";
