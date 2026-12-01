@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Flipkart Sale Store</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .img-box, .item-title {
+      cursor: pointer;
+    }
+
+    /* QR SCANNER BOX & IMAGE PERFECT FIT */
+    .qr-box {
+      display: flex !important;
+      justify-content: center !important;
+      align-items: center !important;
+      width: 100% !important;
+      margin: 10px 0 14px !important;
+    }
+    .qr-placeholder {
+      width: 100% !important;
+      max-width: 245px !important;
+      height: auto !important;
+      min-height: unset !important;
+      padding: 12px !important;
+      box-sizing: border-box !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 8px !important;
+      margin: 0 auto !important;
+      overflow: hidden !important;
+    }
+    .qr-scanner-img {
+      width: 100% !important;
+      max-width: 195px !important;
+      height: auto !important;
+      aspect-ratio: 1 / 1 !important;
+      object-fit: contain !important;
+      border-radius: 10px;
+      border: 1.5px solid #e5e7eb;
+      background: #ffffff;
+      padding: 5px;
+      display: block;
+      margin: 0 auto;
+    }
+    .qr-placeholder small {
+      display: block !important;
+      text-align: center !important;
+      font-size: 11px !important;
+      line-height: 1.35 !important;
+      color: #6b7280 !important;
+    }
+
+    /* CART ITEMS LIST IN MODAL */
+    .cart-list-box {
+      max-height: 260px;
+      overflow-y: auto;
+      margin: 10px 0 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .cart-row-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      background: #f9fafb;
+    }
+    .cart-row-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .cart-row-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #111827;
+      margin-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cart-row-sub {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #ea580c;
+    }
+    .cart-row-stepper {
+      display: flex;
+      align-items: center;
+      border: 1.5px solid #ff6a00;
+      border-radius: 6px;
+      background: #fff7ed;
+      overflow: hidden;
+      height: 28px;
+      flex-shrink: 0;
+    }
+    .cart-row-stepper button {
+      width: 24px;
+      height: 100%;
+      border: none;
+      background: #ff6a00;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .cart-row-stepper span {
+      padding: 0 7px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #111827;
+    }
+    .cart-empty-state {
+      text-align: center;
+      padding: 20px 10px;
+      color: #6b7280;
+      font-size: 13px;
+      font-weight: 600;
+      background: #f9fafb;
+      border: 1px dashed #d1d5db;
+      border-radius: 8px;
+      margin: 10px 0 14px;
+    }
+
+    /* PHONE +91 PREFIX & STRICT 10-DIGIT ERROR */
+    .phone-field-wrap {
+      display: flex;
+      align-items: center;
+      border: 1.5px solid #d1d5db;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #ffffff;
+      margin-bottom: 4px;
+    }
+    .phone-field-wrap:focus-within {
+      border-color: #ff6a00;
+    }
+    .phone-prefix {
+      background: #f3f4f6;
+      color: #111827;
+      font-weight: 800;
+      font-size: 13.5px;
+      padding: 9px 11px;
+      border-right: 1px solid #d1d5db;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .phone-field-wrap input {
+      border: none !important;
+      outline: none !important;
+      margin-bottom: 0 !important;
+      flex: 1;
+      padding: 9px 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+    }
+    .phone-error-msg {
+      color: #dc2626;
+      font-size: 11.5px;
+      font-weight: 700;
+      margin: 4px 0 10px;
+      min-height: 16px;
+      display: none;
+    }
+    .phone-error-msg.show {
+      display: block;
+    }
+
+    /* PROPER CART BUTTON & (- 1 +) STEPPER ALIGNMENT */
+    .card-btns {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+      gap: 6px !important;
+      align-items: stretch !important;
+      margin-top: auto;
+    }
+    .card-btns .btn-buy {
+      width: 100%;
+      min-height: 32px;
+      padding: 6px 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cart-slot {
+      display: flex;
+      align-items: stretch;
+      width: 100%;
+      min-height: 32px;
+    }
+    .cart-slot .btn-cart {
+      width: 100%;
+      height: 100%;
+      min-height: 32px;
+      padding: 6px 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qty-stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      height: 100%;
+      min-height: 32px;
+      background: #fff7ed;
+      border: 1.5px solid #ff6a00;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .qty-btn {
+      background: #ff6a00;
+      color: #ffffff;
+      border: none;
+      width: 24px;
+      height: 100%;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .qty-btn:active {
+      background: #ea580c;
+    }
+    .qty-val {
+      font-size: 12px;
+      font-weight: 800;
+      color: #111827;
+      padding: 0 4px;
+      user-select: none;
+    }
+
+    /* FLIPKART STYLE CONGRATULATION OFFER POPUP */
+    .fk-offer-box {
+      padding: 0 !important;
+      overflow: hidden;
+      border-radius: 14px !important;
+      border: 1px solid #fed7aa;
+    }
+    .fk-offer-top {
+      background: linear-gradient(135deg, #ff5a00 0%, #ff8c00 65%, #ffb703 100%);
+      padding: 16px 18px 18px;
+      color: #ffffff;
+      text-align: center;
+      position: relative;
+    }
+    .fk-offer-top .close-modal {
+      top: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+    .fk-offer-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #ffe500;
+      color: #111827;
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .fk-trophy-circle {
+      width: 46px;
+      height: 46px;
+      margin: 0 auto 8px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #ff5a00;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+    }
+    .fk-offer-heading {
+      font-size: 16.5px;
+      font-weight: 900;
+      line-height: 1.28;
+      color: #ffffff;
+      margin: 0;
+    }
+    .fk-offer-body {
+      padding: 16px 18px 18px;
+      background: #ffffff;
+      text-align: center;
+    }
+    .fk-offer-desc {
+      font-size: 12.5px;
+      color: #374151;
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+    .fk-perks-strip {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .fk-perk-pill {
+      background: #f3f4f6;
+      color: #111827;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
+    .countdown-box {
+      background: #fff7ed;
+      border: 1.5px dashed #ff6a00;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+    .countdown-label {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #9a3412;
+      letter-spacing: 0.5px;
+      margin-bottom: 2px;
+    }
+    .countdown-clock {
+      font-size: 24px;
+      font-weight: 900;
+      color: #ea580c;
+      letter-spacing: 1.5px;
+      font-variant-numeric: tabular-nums;
+    }
+    .offer-claim-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #ff5a00 0%, #ff8500 100%);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(255, 90, 0, 0.28);
+    }
+
+    /* PRODUCT DETAIL MODAL */
+    .detail-modal-box {
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+    .detail-img-wrap {
+      width: 100%;
+      height: 230px;
+      background: #f8fafc;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+    .detail-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .detail-badge {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 5px;
+      margin-bottom: 6px;
+    }
+    .detail-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #111827;
+      margin-bottom: 4px;
+    }
+    .detail-prices {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .detail-prices strong {
+      font-size: 20px;
+      font-weight: 900;
+      color: #111827;
+    }
+    .detail-prices span {
+      font-size: 13px;
+      color: #9ca3af;
+      text-decoration: line-through;
+    }
+    .detail-desc {
+      font-size: 12.5px;
+      color: #374151;
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+    .specs-heading {
+      font-size: 13px;
+      font-weight: 800;
+      color: #111827;
+      margin-bottom: 6px;
+      border-top: 1px solid #e5e7eb;
+      padding-top: 8px;
+    }
+    .specs-list {
+      padding-left: 18px;
+      margin-bottom: 14px;
+      font-size: 12px;
+      color: #4b5563;
+      line-height: 1.6;
+    }
+    .detail-actions {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 8px;
+    }
+    .detail-actions .btn-buy,
+    .detail-actions .btn-cart {
+      padding: 10px;
+      font-size: 13px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FLIPKART STYLE 9-MIN OFFER WELCOME POPUP -->
+  <div id="welcome-offer-modal" class="modal-backdrop" style="display: flex;" onclick="if(event.target===this) closeOfferModal()">
+    <div class="modal-box fk-offer-box">
+      <div class="fk-offer-top">
+        <button class="close-modal" onclick="closeOfferModal()">✕</button>
+        <div class="fk-offer-chip">
+          <i class="fa-solid fa-bolt"></i> Flipkart Sale Reward
+        </div>
+        <div class="fk-trophy-circle">
+          <i class="fa-solid fa-gift"></i>
+        </div>
+        <h3 class="fk-offer-heading">Congratulation! You received a special time-limited offer</h3>
+      </div>
+
+      <div class="fk-offer-body">
+        <p class="fk-offer-desc">Special sale prices have been unlocked for you. Place your order before the timer runs out!</p>
+
+        <div class="fk-perks-strip">
+          <span class="fk-perk-pill">₹89 – ₹899 Deals</span>
+          <span class="fk-perk-pill">Up to 85% OFF</span>
+          <span class="fk-perk-pill">Max 5 / Item</span>
+        </div>
+
+        <div class="countdown-box">
+          <span class="countdown-label">SPECIAL OFFER VALID FOR</span>
+          <div class="countdown-clock" id="offer-timer">09:00</div>
+        </div>
+
+        <button class="offer-claim-btn" onclick="closeOfferModal()">Claim Offer Now</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+
+    <!-- TOP ORANGE GRADIENT HEADER -->
+    <header class="fk-header">
+      <div class="top-pills">
+        <div class="pill active">
+          <span class="pill-icon fk-f">f</span>
+          <span>Flipkart</span>
+        </div>
+        <div class="pill">
+          <i class="fa-solid fa-plane-up pill-fa"></i>
+          <span>Travel</span>
+        </div>
+        <div class="pill">
+          <i class="fa-solid fa-tag pill-fa red"></i>
+          <span>Super Deals</span>
+        </div>
+      </div>
+
+      <div class="location-bar" onclick="openAddressModal()">
+        <div class="loc-left">
+          <i class="fa-solid fa-house"></i>
+          <span id="header-address-preview">ADD DELIVERY ADDRESS • Sale Live</span>
+          <i class="fa-solid fa-chevron-down"></i>
+        </div>
+        <div class="loc-right" onclick="event.stopPropagation(); scrollToSale();">
+          <span class="coin-pill"><i class="fa-solid fa-bolt"></i> SALE</span>
+        </div>
+      </div>
+
+      <div class="search-row">
+        <div class="search-input-wrap">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input id="search-input" type="text" inputmode="text" placeholder="Search earbuds, power bank, cable, heater, iron..." oninput="filterProducts()" />
+        </div>
+        <button class="scan-btn" onclick="openCartModal()" title="Open Cart">
+          <i class="fa-solid fa-qrcode"></i>
+        </button>
+      </div>
+
+      <nav class="cat-tabs">
+        <button class="cat-tab active" onclick="filterByCategory('all', this)">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span>For You</span>
+        </button>
+        <button class="cat-tab" onclick="filterByCategory('audio', this)">
+          <i class="fa-solid fa-headphones"></i>
+          <span>Audio</span>
+        </button>
+        <button class="cat-tab" onclick="filterByCategory('power', this)">
+          <i class="fa-solid fa-battery-full"></i>
+          <span>Power Bank</span>
+        </button>
+        <button class="cat-tab" onclick="filterByCategory('cable', this)">
+          <i class="fa-solid fa-plug"></i>
+          <span>Cables</span>
+        </button>
+        <button class="cat-tab" onclick="filterByCategory('appliances', this)">
+          <i class="fa-solid fa-fire-burner"></i>
+          <span>Appliances</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- SALE SLIDER -->
+      <section class="banner-wrap" id="sale-section">
+        <div id="sale-carousel" class="carousel-track" onscroll="syncCarouselDots()">
+
+          <!-- Slide 1: Sale Banner -->
+          <div class="carousel-slide sale-pic-slide">
+            <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=800&q=80" alt="Big Sale Live" class="sale-bg-img" />
+            <div class="sale-overlay">
+              <span class="sale-pill">BIG SALE IS LIVE</span>
+              <h2>Electronics & Home Dhamaka</h2>
+              <p>Tap any item photo for full view & specs</p>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="carousel-slide item-slide">
+            <img src="1-Vd7gawWEI-transformed.png" alt="Ambrane Power Bank" onclick="openProductDetail('ambrane-pb')" style="cursor:pointer;" />
+            <div class="slide-item-info">
+              <span class="slide-badge">SALE ITEM • 74% OFF</span>
+              <h3>Ambrane 10000mAh Power Bank</h3>
+              <div class="slide-price-row">
+                <strong>₹349</strong>
+                <span>₹1,349</span>
+              </div>
+              <button class="slide-buy-btn" onclick="selectAndCheckout('ambrane-pb', 'Ambrane 10000mAh Power Bank', 349)">Buy Now — ₹349</button>
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="carousel-slide item-slide">
+            <img src="Electric%20Gas%20Chulha74%20off.webp" alt="Electric Gas Chulha" onclick="openProductDetail('prestige-chulha')" style="cursor:pointer;" />
+            <div class="slide-item-info">
+              <span class="slide-badge">SALE ITEM • 74% OFF</span>
+              <h3>Prestige Electric Gas Chulha</h3>
+              <div class="slide-price-row">
+                <strong>₹899</strong>
+                <span>₹3,499</span>
+              </div>
+              <button class="slide-buy-btn" onclick="selectAndCheckout('prestige-chulha', 'Prestige Electric Gas Chulha (2000W)', 899)">Buy Now — ₹899</button>
+            </div>
+          </div>
+
+          <!-- Slide 4 -->
+          <div class="carousel-slide item-slide">
+            <img src="room%20heater.webp" alt="Bajaj Room Heater" onclick="openProductDetail('bajaj-heater')" style="cursor:pointer;" />
+            <div class="slide-item-info">
+              <span class="slide-badge">WINTER DEAL • 76% OFF</span>
+              <h3>Bajaj Quartz Room Heater</h3>
+              <div class="slide-price-row">
+                <strong>₹599</strong>
+                <span>₹2,499</span>
+              </div>
+              <button class="slide-buy-btn" onclick="selectAndCheckout('bajaj-heater', 'Bajaj Quartz Room Heater', 599)">Buy Now — ₹599</button>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="banner-dots" id="carousel-dots">
+          <span class="dot active" onclick="goToSlide(0)"></span>
+          <span class="dot" onclick="goToSlide(1)"></span>
+          <span class="dot" onclick="goToSlide(2)"></span>
+          <span class="dot" onclick="goToSlide(3)"></span>
+        </div>
+      </section>
+
+      <!-- PRODUCT GRID -->
+      <section class="blue-showcase">
+        <div class="showcase-head">
+          <h2>Still looking for these?</h2>
+          <span class="flat-tag">Max 5 / Item</span>
+        </div>
+
+        <div id="product-grid" class="cards-grid">
+
+          <!-- AUDIO -->
+          <div class="item-card" data-category="audio" data-name="wireless earbuds tws">
+            <div class="img-box" onclick="openProductDetail('tws-earbuds')">
+              <img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=400&q=80" alt="Wireless Earbuds" />
+              <span class="min-tag">85% OFF</span>
+            </div>
+            <p class="item-title" onclick="openProductDetail('tws-earbuds')">Wireless TWS Earbuds</p>
+            <div class="price-row">
+              <span class="now-price">₹199</span>
+              <span class="mrp">₹1,299</span>
+            </div>
+            <div class="card-btns">
+              <button class="btn-buy" onclick="selectAndCheckout('tws-earbuds', 'Wireless TWS Earbuds', 199)">Buy Now</button>
+              <div class="cart-slot" data-product-key="tws-earbuds">
+                <button class="btn-cart" onclick="addToCart('tws-earbuds', 'Wireless TWS Earbuds', 199)">+ Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="item-card" data-category="audio" data-name="wired earphones earbuds mic">
+            <div class="img-box" onclick="openProductDetail('wired-earbuds')">
+              <img src="https://images.unsplash.com/photo-1572536147248-ac59a8abfa4b?auto=format&fit=crop&w=400&q=80" alt="Wired Earbuds" />
+              <span class="min-tag">80% OFF</span>
+            </div>
+            <p class="item-title" onclick="openProductDetail('wired-earbuds')">boAt BassHeads Wired Earbuds</p>
+            <div class="price-row">
+              <span class="now-price">₹149</span>
+              <span class="mrp">₹749</span>
+            </div>
+            <div class="card-btns">
+              <button class="btn-buy" onclick="selectAndCheckout('wired-earbuds', 'boAt BassHeads Wired Earbuds', 149)">Buy Now</button>
+              <div class="cart-slot" data-product-key="wired-earbuds">
+                <button class="btn-cart" onclick="addToCart('wired-earbuds', 'boAt BassHeads Wired Earbuds', 149)">+ Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="item-card" data-category="audio" data-name="boat bassheads audio">
+            <div class="img-box" onclick="openProductDetail('boat-edition')">
+              <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=400&q=80" alt="boAt Audio" />
+              <span class="min-tag">73% OFF</span>
+            </div>
+            <p class="item-title" onclick="openProductDetail('boat-edition')">boAt Bass Edition</p>
+            <div class="price-row">
+              <span class="now-price">₹399</span>
+              <span class="mrp">₹1,499</span>
+            </div>
+            <div class="card-btns">
+              <button class="btn-buy" onclick="selectAndCheckout('boat-edition', 'boAt Bass Edition', 399)">Buy Now</button>
+              <div class="cart-slot" data-product-key="boat-edition">
+                <button class="btn-cart" onclick="addToCart('boat-edition', 'boAt Bass Edition', 399)">+ Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="item-card" data-category="audio" data-name="over ear headphones stereo">
+            <div class="img-box" onclick="openProductDetail('stereo-headphones')">
+              <img src="https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?auto=format&fit=crop&w=400&q=80" alt="Headphones" />
+              <span class="min-tag">75% OFF</span>
+            </div>
+            <p class="item-title" onclick="openProductDetail('stereo-headphones')">Stereo Headphones</p>
+            <div class="price-row">
+              <span class="now-price">₹499</span>
+              <span class="mrp">₹1,999</span>
+            </div>
+            <div class="card-btns">
+              <button class="btn-buy" onclick="selectAndCheckout('stereo-headphones', 'Stereo Headphones', 499)">Buy Now</button>
+              <div class="cart-slot" data-product-key="stereo-headphones">
+                <button class="btn-cart" onclick="addToCart('stereo-headphones', 'Stereo Headphones', 499)">+ Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="item-card" data-category="audio" data-name="gaming earbuds low latency">
+            <div class="img-box" onclick="openProductDetail('gaming-pods')">
+              <img src="https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?auto=format&fit=crop&w=400&q=80" alt="Gaming Earbuds" />
+              <span class="min-tag">81% OFF</span>
+            </div>
+            <p class="item-title" onclick="openProductDetail('gaming-pods')">Gaming Pods Pro</p>
+            <div class="price-row">
+              <span class="now-price">₹299</span>
+              <span class="mrp">₹1,599</span>
+            </div>
+            <div class="card-btns">
+              <button class="btn-buy" onclick="selectAndCheckout('gaming-pods', 'Gaming Pods Pro', 299)">Buy Now</button>
+              <div class="cart-slot" data-product-key="gaming-pods">
+                <button class="btn-cart" onclick="addToCart('gaming-pods', 'Gaming Pods Pro', 299)">+ Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- POWER BANKS -->
+          <div class="item-card" data-category="power" data-name="ambrane 10000mah power bank">
+            <div class="img-box" onclick="openProductDetail('ambrane-pb')">
+              <img src="1-Vd7gawWEI-transformed.png" alt="Ambrane 10000mAh Power Bank" />
+              <span class="min-tag">74% OFF</span>
+            </div>
+            <p class="item-title" onclick="openProductDetail('ambrane-pb')">Ambrane 10000mAh Power Bank</p>
+            <div class="price-row">
+              <span class="now-price">₹349</span>
+              <span class="mrp">₹1,349</span>
+            </div>
+            <div class="card-btns">
+              <button class="btn-buy" onclick="selectAndCheckout('ambrane-pb', 'Ambrane 10000mAh Power Bank', 349)">Buy Now</button>
+              <div class="cart-slot" data-product-key="ambrane-pb">
+                <button class="btn-cart" onclick="addToCart('ambrane-pb', 'Ambrane 10000mAh Power Bank', 349)">+ Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="item-card" data-category="power" data-name="realme 20000mah dart power bank">
+            <div class="img-box" onclick="openProductDetail('realme-pb')">
+              <img src="realme%20power%20bak.webp" alt="Realme 20000mAh Power Bank" />
+              <span class="min-tag">70% OFF</span>
+            </div>
+            <p class="item-title" onclick="openProductDetail('realme-pb')">Realme 20000mAh Power Bank</p>
+            <div class="price-row">
+              <span class="now-price">₹499</span>
+              <span class="mrp">₹1,699</span>
+            </div>
+            <div class="card-btns">
+              <button class="btn-buy" onclick="selectAndCheckout('realme-pb', 'Realme 20000mAh Power Bank', 499)">Buy Now</button>
+              <div class="cart-slot" data-product-key="realme-pb">
+                <button class="btn-cart" onclick="addToCart('realme-pb', 'Realme 20000mAh Power Bank', 499)">+ Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- DATA CABLES -->
+          <div class="item-card" data-category="cable" data-name="type c fast charging data cable">
+            <div class="img-box" onclick="openProductDetail('cable-typec')">
+              <img src="https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=400&q=80" alt="Type-C Cable" />
+              <span class="min-tag">82% OFF</span>
+            </div>
+            <p class="item-title" onclick="openProductDetail('cable-typec')">Braided Type-C Fast Data Cable</p>
+            <div class="price-row">
+              <span class="now-price">₹89</span>
+              <span class="mrp">₹499</span>
+            </div>
+            <div class="card-btns">
+              <button class="btn-buy" onclick="selectAndCheckout('cable-typec', 'Braided Type-C Fast Data Cable', 89)">Buy Now</button>
+              <div class="cart-slot" data-product-key="cable-typec">
+                <button class="btn-cart" onclick="addToCart('cable-typec', 'Braided Type-C Fast Data Cable', 89)">+ Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="item-card" data-category="cable" data-name="3 in 1 multi data cable">
+            <div class="img-box" onclick="openProductDetail('cable-3in1')">
+              <img src="data%20cable%203%20ib%201.webp" alt="3-in-1 Cable" />
+              <span class="min-tag">78% OFF</span>
+            </div>
+            <p class="item-title" onclick="openProductDetail('cable-3in1')">3-in-1 Multi Fast Data Cable</p>
+            <div class="price-row">
+              <span class="now-price">₹129</span>
+              <span class="mrp">₹599</span>
+            </div>
+            <div class="card-btns">
+              <button class="btn-buy" onclick="selectAndCheckout('cable-3in1', '3-in-1 Multi Fast Data Cable', 129)">Buy Now</button>
+              <div class="cart-slot" data-product-key="cable-3in1">
+                <button class="btn-cart" onclick="addToCart('cable-3in1', '3-in-1 Multi Fast Data Cable', 129)">+ Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="item-card" data-category="cable" data-name="65w warp supervooc data cable">
+            <div class="img-box" onclick="openProductDetail('cable-65w')">
+              <img src="65w%20cable%20data.jpeg" alt="65W Data Cable" />
+              <span class="min-tag">75% OFF</span>
+            </div>
+            <p class="item-title" onclick="openProductDetail('cable-65w')">65W SuperDart Fast Data Cable</p>
+            <div class="price-row">
+              <span class="now-price">₹179</span>
+              <span class="mrp">₹699</span>
+            </div>
+            <div class="card-btns">
+              <button class="btn-buy" onclick="selectAndCheckout('cable-65w', '65W SuperDart Fast Data Cable', 179)">Buy Now</button>
+              <div class="cart-slot" data-product-key="cable-65w">
+                <button class="btn-cart" onclick="addToCart('cable-65w', '65W SuperDart Fast Data Cable', 179)">+ Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ELECTRIC GAS CHULHA -->
+          <div class="item-card" data-category="appliances" data-name="electric gas chulha induction cooktop">
+            <div class="img-box" onclick="openProductDetail('prestige-chulha')">
+              <img src="Electric%20Gas%20Chulha74%20off.webp" alt="Electric Gas Chulha" />
+              <span class="min-tag">74% OFF</span>
+            </div>
+            <p class="item-title" onclick="openProductDetail('prestige-chulha')">Prestige Electric Gas Chulha (2000W)</p>
+            <div class="price-row">
+              <span class="now-price">₹899</span>
+              <span class="mrp">₹3,499</span>
+            </div>
+            <div class="card-btns">
+              <button class="btn-buy" onclick="selectAndCheckout('prestige-chulha', 'Prestige Electric Gas Chulha (2000W)', 899)">Buy Now</button>
+              <div class="cart-slot" data-product-key="prestige-chulha">
+                <button class="btn-cart" onclick="addToCart('prestige-chulha', 'Prestige Electric Gas Chulha (2000W)', 899)">+ Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ROOM HEATERS (3 COMPANIES) -->
+          <div class="item-card" data-category="appliances" data-name="bajaj room heater quartz">
+            <div class="img-box" onclick="openProductDetail('bajaj-heater')">
+              <img src="room%20heater.webp" alt="Bajaj Room Heater" />
+              <span class="min-tag">76% OFF</span>
+            </div>
+            <p class="item-title" onclick="openProductDetail('bajaj-heater')">Bajaj Quartz Room Heater</p>
+            <div class="price-row">
+              <span class="now-price">₹599</span>
+              <span class="mrp">₹2,499</span>
+            </div>
+            <div class="card-btns">
+              <button class="btn-buy" onclick="selectAndCheckout('bajaj-heater', 'Bajaj Quartz Room Heater', 599)">Buy Now</button>
+              <div class="cart-slot" data-product-key="bajaj-heater">
+                <button class="btn-cart" onclick="addToCart('bajaj-heater', 'Bajaj Quartz Room Heater', 599)">+ Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="item-card" data-category="appliances" data-name="usha fan room heater">
+            <div class="img-box" onclick="openProductDetail('usha-heater')">
+              <img src="heater.webp" alt="Usha Room Heater" />
+              <span class="min-tag">72% OFF</span>
+            </div>
+            <p class="item-title" onclick="openProductDetail('usha-heater')">Usha Heat Convector Heater</p>
+            <div class="price-row">
+              <span class="now-price">₹699</span>
+              <span class="mrp">₹2,499</span>
+            </div>
+            <div class="card-btns">
+              <button class="btn-buy" onclick="selectAndCheckout('usha-heater', 'Usha Heat Convector Heater', 699)">Buy Now</button>
+              <div class="cart-slot" data-product-key="usha-heater">
+                <button class="btn-cart" onclick="addToCart('usha-heater', 'Usha Heat Convector Heater', 699)">+ Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="item-card" data-category="appliances" data-name="orient electric room heater">
+            <div class="img-box" onclick="openProductDetail('orient-heater')">
+              <img src="Orient%20room%20heater.webp" alt="Orient Room Heater" />
+              <span class="min-tag">75% OFF</span>
+            </div>
+            <p class="item-title" onclick="openProductDetail('orient-heater')">Orient Electric Room Heater</p>
+            <div class="price-row">
+              <span class="now-price">₹649</span>
+              <span class="mrp">₹2,599</span>
+            </div>
+            <div class="card-btns">
+              <button class="btn-buy" onclick="selectAndCheckout('orient-heater', 'Orient Electric Room Heater', 649)">Buy Now</button>
+              <div class="cart-slot" data-product-key="orient-heater">
+                <button class="btn-cart" onclick="addToCart('orient-heater', 'Orient Electric Room Heater', 649)">+ Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ELECTRIC IRON -->
+          <div class="item-card" data-category="appliances" data-name="philips dry steam electric iron press">
+            <div class="img-box" onclick="openProductDetail('philips-iron')">
+              <img src="shopping.webp" alt="Electric Iron" />
+              <span class="min-tag">77% OFF</span>
+            </div>
+            <p class="item-title" onclick="openProductDetail('philips-iron')">Philips Heavyweight Dry Iron</p>
+            <div class="price-row">
+              <span class="now-price">₹349</span>
+              <span class="mrp">₹1,499</span>
+            </div>
+            <div class="card-btns">
+              <button class="btn-buy" onclick="selectAndCheckout('philips-iron', 'Philips Heavyweight Dry Iron', 349)">Buy Now</button>
+              <div class="cart-slot" data-product-key="philips-iron">
+                <button class="btn-cart" onclick="addToCart('philips-iron', 'Philips Heavyweight Dry Iron', 349)">+ Cart</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- BOTTOM APP NAVIGATION BAR -->
+    <footer class="bottom-nav">
+      <button class="bnav-item active" onclick="filterByCategory('all', document.querySelector('.cat-tab'))">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+      </button>
+      <button class="bnav-item" onclick="scrollToSale()">
+        <i class="fa-solid fa-bolt"></i>
+        <span>Deals</span>
+      </button>
+      <button class="bnav-item" onclick="document.querySelector('.cat-tabs').scrollIntoView({behavior:'smooth'})">
+        <i class="fa-solid fa-border-all"></i>
+        <span>Categories</span>
+      </button>
+      <button class="bnav-item cart-bnav" onclick="openCartModal()">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span class="cart-badge" id="cart-count">0</span>
+        <span>Cart</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <!-- PRODUCT FULL VIEW & SPECIFICATIONS MODAL -->
+  <div id="product-detail-modal" class="modal-backdrop" onclick="if(event.target===this) closeProductDetail()">
+    <div class="modal-box detail-modal-box">
+      <button class="close-modal" onclick="closeProductDetail()">✕</button>
+
+      <div class="detail-img-wrap">
+        <img id="detail-img" src="" alt="Product Image" />
+      </div>
+
+      <span class="detail-badge" id="detail-badge">75% OFF</span>
+      <h3 class="detail-title" id="detail-title">Product Title</h3>
+
+      <div class="detail-prices">
+        <strong id="detail-price">₹0</strong>
+        <span id="detail-mrp">₹0</span>
+      </div>
+
+      <p class="detail-desc" id="detail-desc">Product description here.</p>
+
+      <div class="specs-heading">Key Specifications</div>
+      <ul class="specs-list" id="detail-specs"></ul>
+
+      <div class="detail-actions">
+        <button class="btn-buy" id="detail-buy-btn">Buy Now</button>
+        <button class="btn-cart" id="detail-cart-btn">+ Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADDRESS ONLY POPUP -->
+  <div id="address-only-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <button class="close-modal" onclick="closeAddressModal()">✕</button>
+      <h3>Save Delivery Address</h3>
+      <p class="sub-note">This mobile number and address will be used for your order.</p>
+
+      <form onsubmit="saveOnlyAddress(event)" novalidate>
+        <label>Mobile Number</label>
+        <div class="phone-field-wrap">
+          <span class="phone-prefix">+91</span>
+          <input
+            type="tel"
+            id="addr-only-phone"
+            inputmode="numeric"
+            autocomplete="tel-national"
+            maxlength="10"
+            placeholder="10-digit mobile number"
+            oninput="handlePhoneInput(this, 'addr-only-phone-error')"
+          />
+        </div>
+        <div id="addr-only-phone-error" class="phone-error-msg"></div>
+
+        <label>Delivery Address</label>
+        <textarea id="addr-only-text" inputmode="text" rows="3" placeholder="House No, Street, Area, City, Pincode" required></textarea>
+
+        <button type="submit" class="primary-btn">Save Address</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- CART & CHECKOUT POPUP -->
+  <div id="checkout-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <button class="close-modal" onclick="closeCheckout()">✕</button>
+
+      <!-- STEP 0: CART ITEMS VIEW -->
+      <div id="step-cart">
+        <h3>My Cart</h3>
+        <div id="cart-items-container" class="cart-list-box"></div>
+        <p class="payable-line">Cart Total: <strong id="cart-step-total">₹0</strong></p>
+        <button type="button" class="primary-btn" id="cart-checkout-btn" onclick="proceedFromCartToAddress()">Checkout</button>
+      </div>
+
+      <!-- STEP 1: ADDRESS & MOBILE -->
+      <div id="step-address" style="display: none;">
+        <h3>Delivery Details</h3>
+        <p class="selected-items" id="selected-items-text">Selected: None</p>
+        <p class="payable-line">Total Payable: <strong id="payable-amount">₹0</strong></p>
+
+        <form onsubmit="goToPayment(event)" novalidate>
+          <label>Mobile Number</label>
+          <div class="phone-field-wrap">
+            <span class="phone-prefix">+91</span>
+            <input
+              type="tel"
+              id="cust-phone"
+              inputmode="numeric"
+              autocomplete="tel-national"
+              maxlength="10"
+              placeholder="10-digit mobile number"
+              oninput="handlePhoneInput(this, 'cust-phone-error')"
+            />
+          </div>
+          <div id="cust-phone-error" class="phone-error-msg"></div>
+
+          <label>Delivery Address</label>
+          <textarea id="cust-address" inputmode="text" rows="3" placeholder="House No, Street, Area, City, Pincode" required></textarea>
+
+          <button type="submit" class="primary-btn" id="proceed-pay-btn">Proceed to Pay</button>
+        </form>
+        <button type="button" class="back-link-btn" id="back-to-cart-btn" onclick="openCartModal()">← Back to Cart</button>
+      </div>
+
+      <!-- STEP 2: PAYMENT -->
+      <div id="step-payment" style="display: none;">
+        <h3>Pay <span id="pay-final-amount">₹0</span></h3>
+        <p class="sub-note">Scan the QR code below or choose your UPI app to pay the exact amount:</p>
+
+        <div class="qr-box">
+          <div class="qr-placeholder" id="qr-container">
+            <img src="IMG-20261201-WA0034.jpg" alt="Payment QR Scanner" class="qr-scanner-img" />
+            <small>Exact order amount will be pre-filled in your UPI app</small>
+          </div>
+        </div>
+
+        <div class="upi-choices">
+          <a id="upi-gpay" href="#" class="upi-btn gpay">Google Pay</a>
+          <a id="upi-phonepe" href="#" class="upi-btn phonepe">PhonePe</a>
+          <a id="upi-paytm" href="#" class="upi-btn paytm">Paytm</a>
+          <a id="upi-generic" href="#" class="upi-btn generic">All UPI Apps</a>
+        </div>
+
+        <button class="back-link-btn" onclick="backToAddress()">← Change Number / Address</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function handlePhoneInput(inputEl, errorId) {
+      const digitsOnly = inputEl.value.replace(/\D/g, "").slice(0, 10);
+      if (inputEl.value !== digitsOnly) {
+        inputEl.value = digitsOnly;
+      }
+      const errEl = document.getElementById(errorId);
+      if (digitsOnly.length === 0) {
+        errEl.innerText = "";
+        errEl.classList.remove("show");
+      } else if (digitsOnly.length < 10) {
+        errEl.innerText = `Error: 10 digits are required after +91 (${digitsOnly.length}/10 entered).`;
+        errEl.classList.add("show");
+      } else {
+        errEl.innerText = "";
+        errEl.classList.remove("show");
+      }
+    }
+
+    function validateTenDigitPhone(inputEl, errorId) {
+      const digits = inputEl.value.replace(/\D/g, "");
+      inputEl.value = digits.slice(0, 10);
+      const errEl = document.getElementById(errorId);
+
+      if (digits.length !== 10) {
+        errEl.innerText = digits.length < 10
+          ? `Error: Mobile number must be 10 digits (${digits.length} digits entered).`
+          : "Error: Mobile number cannot be more than 10 digits.";
+        errEl.classList.add("show");
+        inputEl.focus();
+        return false;
+      }
+
+      errEl.innerText = "";
+      errEl.classList.remove("show");
+      return true;
+    }
+
+    // 9-MINUTE OFFER COUNTDOWN TIMER (540 seconds)
+    let remainingOfferSeconds = 9 * 60;
+    const offerTimerEl = document.getElementById("offer-timer");
+
+    function renderOfferTimer() {
+      const mins = Math.floor(remainingOfferSeconds / 60);
+      const secs = remainingOfferSeconds % 60;
+      offerTimerEl.innerText = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+    renderOfferTimer();
+
+    const offerInterval = setInterval(() => {
+      if (remainingOfferSeconds > 0) {
+        remainingOfferSeconds--;
+        renderOfferTimer();
+      } else {
+        clearInterval(offerInterval);
+        offerTimerEl.innerText = "00:00";
+      }
+    }, 1000);
+
+    function closeOfferModal() {
+      document.getElementById("welcome-offer-modal").style.display = "none";
+    }
+
+    const PRODUCT_DETAILS = {
+      "tws-earbuds": {
+        key: "tws-earbuds",
+        title: "Wireless TWS Earbuds",
+        price: 199,
+        mrp: 1299,
+        discount: "85% OFF",
+        img: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=800&q=85",
+        desc: "Compact true wireless stereo earbuds with punchy bass, touch controls, and pocket-sized Type-C charging case.",
+        specs: [
+          "Bluetooth v5.3 Instant Auto-Pairing (10m Range)",
+          "Up to 24 Hours Total Playback with Charging Case",
+          "13mm Dynamic Bass Drivers + Built-in HD Mic",
+          "IPX4 Sweat & Splash Resistant Design",
+          "Fast Type-C Charging Support"
+        ]
+      },
+      "wired-earbuds": {
+        key: "wired-earbuds",
+        title: "boAt BassHeads Wired Earbuds",
+        price: 149,
+        mrp: 749,
+        discount: "80% OFF",
+        img: "https://images.unsplash.com/photo-1572536147248-ac59a8abfa4b?auto=format&fit=crop&w=800&q=85",
+        desc: "Tangle-free braided wired earphones with signature deep bass, inline call button, and angled comfort ear tips.",
+        specs: [
+          "10mm Extra Bass Dynamic Drivers",
+          "3.5mm Gold-Plated Universal Audio Jack",
+          "In-Line Microphone & One-Button Call/Music Control",
+          "1.2m Durable Tangle-Free Braided Cable",
+          "Lightweight Ergonomic Fit"
+        ]
+      },
+      "boat-edition": {
+        key: "boat-edition",
+        title: "boAt Bass Edition",
+        price: 399,
+        mrp: 1499,
+        discount: "73% OFF",
+        img: "https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=800&q=85",
+        desc: "Wireless on-ear headphones built for heavy bass lovers with cushioned ear cups and foldable travel design.",
+        specs: [
+          "40mm Dynamic Drivers with Signature boAt Bass",
+          "Up to 20 Hours Non-Stop Battery Backup",
+          "Dual Mode: Bluetooth Wireless + AUX Wired Support",
+          "Soft Memory Foam Cushioned Earcups",
+          "Voice Assistant & Hands-Free Calling"
+        ]
+      },
+      "stereo-headphones": {
+        key: "stereo-headphones",
+        title: "Stereo Headphones",
+        price: 499,
+        mrp: 1999,
+        discount: "75% OFF",
+        img: "https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?auto=format&fit=crop&w=800&q=85",
+        desc: "Over-ear studio-style stereo headphones offering passive noise isolation, crisp vocals, and adjustable headband.",
+        specs: [
+          "40mm High-Definition Stereo Sound Drivers",
+          "Over-Ear Passive Noise Isolation Ear Cups",
+          "Adjustable Padded Headband for Long Comfort",
+          "Bluetooth v5.2 + MicroSD Card & AUX Support",
+          "Up to 25 Hours Playtime per Charge"
+        ]
+      },
+      "gaming-pods": {
+        key: "gaming-pods",
+        title: "Gaming Pods Pro",
+        price: 299,
+        mrp: 1599,
+        discount: "81% OFF",
+        img: "https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?auto=format&fit=crop&w=800&q=85",
+        desc: "Low-latency gaming TWS earbuds with RGB breathing LEDs and dual Environmental Noise Cancellation mics.",
+        specs: [
+          "45ms Ultra-Low Latency Gaming Mode",
+          "Dual Mic ENC for Clear In-Game Voice Chat",
+          "RGB LED Gaming Case with Battery Indicator",
+          "Bluetooth v5.3 Stable Connection",
+          "Up to 28 Hours Total Playtime"
+        ]
+      },
+      "ambrane-pb": {
+        key: "ambrane-pb",
+        title: "Ambrane 10000mAh Power Bank",
+        price: 349,
+        mrp: 1349,
+        discount: "74% OFF",
+        img: "1-Vd7gawWEI-transformed.png",
+        desc: "Slim textured 10000mAh lithium-polymer power bank with 22.5W fast charging and multi-layer chipset protection.",
+        specs: [
+          "Battery Capacity: 10000mAh High-Density Li-Polymer",
+          "Output: 22.5W Fast Charging (Dual USB-A + Type-C PD)",
+          "Input: Type-C & Micro-USB Dual Input",
+          "LED Battery Percentage Indicator Lights",
+          "9-Layer Short-Circuit & Over-Voltage Protection"
+        ]
+      },
+      "realme-pb": {
+        key: "realme-pb",
+        title: "Realme 20000mAh Power Bank",
+        price: 499,
+        mrp: 1699,
+        discount: "70% OFF",
+        img: "realme%20power%20bak.webp",
+        desc: "High-capacity 20000mAh fast charging power bank with digital LED display and built-in carry strap cable.",
+        specs: [
+          "Battery Capacity: 20000mAh Heavy-Duty Battery",
+          "Digital LED Display for Exact Battery Percentage",
+          "Built-in Attached Fast Charging Strap Cable",
+          "Supports Simultaneous Multi-Device Charging",
+          "Low-Current Mode for Earbuds & Smartwatches"
+        ]
+      },
+      "cable-typec": {
+        key: "cable-typec",
+        title: "Braided Type-C Fast Data Cable",
+        price: 89,
+        mrp: 499,
+        discount: "82% OFF",
+        img: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=800&q=85",
+        desc: "Heavy-duty nylon braided USB-A to Type-C charging and high-speed data sync cable.",
+        specs: [
+          "Output Support: Up to 3A / 33W Fast Charging",
+          "Data Transfer Speed: 480 Mbps High-Speed Sync",
+          "Cable Length: 1 Meter Tangle-Free Nylon Braided",
+          "10,000+ Bend Lifespan Reinforced Connectors",
+          "Compatible with All Type-C Smartphones & Tablets"
+        ]
+      },
+      "cable-3in1": {
+        key: "cable-3in1",
+        title: "3-in-1 Multi Fast Data Cable",
+        price: 129,
+        mrp: 599,
+        discount: "78% OFF",
+        img: "data%20cable%203%20ib%201.webp",
+        desc: "All-in-one braided multi-charging cable with Type-C, Micro-USB, and iOS Lightning connectors in a single wire.",
+        specs: [
+          "3 Connectors: USB Type-C + Lightning + Micro-USB",
+          "Charge Up to 3 Devices Simultaneously",
+          "Heavy-Duty Braided Cord with Aluminum Alloy Tips",
+          "1.2 Meter Convenient Length for Home & Car",
+          "Universal Compatibility Across Android & iPhone"
+        ]
+      },
+      "cable-65w": {
+        key: "cable-65w",
+        title: "65W SuperDart Fast Data Cable",
+        price: 179,
+        mrp: 699,
+        discount: "75% OFF",
+        img: "65w%20cable%20data.jpeg",
+        desc: "Thick copper-core 65W SuperDart / Warp / SuperVOOC fast charging Type-C cable with smart chip protection.",
+        specs: [
+          "Max Output: 65W / 6.5A Ultra-Fast Charging",
+          "Supports SuperDart, Warp, Dash & SuperVOOC",
+          "Thick Pure Copper Core for Zero Power Loss",
+          "Built-in Smart E-Marker Overheat Protection Chip",
+          "1 Meter Flexible & Durable TPE Jacket"
+        ]
+      },
+      "prestige-chulha": {
+        key: "prestige-chulha",
+        title: "Prestige Electric Gas Chulha (2000W)",
+        price: 899,
+        mrp: 3499,
+        discount: "74% OFF",
+        img: "Electric%20Gas%20Chulha74%20off.webp",
+        desc: "2000W high-efficiency induction cooktop with Indian menu presets, digital LED display, and automatic whistle counter.",
+        specs: [
+          "Power: 2000 Watts Rapid Heating Copper Coil",
+          "Preset Indian Menu Options (Roti, Dosa, Curry, Boil, Fry)",
+          "Digital LED Display with Timer & Power Control",
+          "Automatic Voltage Regulator & Overheat Auto Shut-Off",
+          "Compatible with Flat-Bottom Induction Cookware"
+        ]
+      },
+      "bajaj-heater": {
+        key: "bajaj-heater",
+        title: "Bajaj Quartz Room Heater",
+        price: 599,
+        mrp: 2499,
+        discount: "76% OFF",
+        img: "room%20heater.webp",
+        desc: "Compact dual heat setting room heater with silent operation, cool-touch body, and tip-over safety switch.",
+        specs: [
+          "Dual Heat Settings: 400W / 800W Power Modes",
+          "Instant Heating Element with Wide Heat Reflector",
+          "Safety Tip-Over Switch (Auto Cut-Off on Tilt)",
+          "Cool-Touch Shockproof Body with Carry Handle",
+          "Ideal for Small to Medium Bedrooms & Offices"
+        ]
+      },
+      "usha-heater": {
+        key: "usha-heater",
+        title: "Usha Heat Convector Heater",
+        price: 699,
+        mrp: 2499,
+        discount: "72% OFF",
+        img: "heater.webp",
+        desc: "Dual-rod quartz room heater by Usha with front safety grill, rotary heat selector, and low power consumption.",
+        specs: [
+          "2 Heating Rods with 400W & 800W Dual Mode",
+          "Rust-Free Stainless Steel Reflector",
+          "Front Safety Mesh Grill & Tip-Over Protection",
+          "Noiseless Operation for Peaceful Sleep",
+          "ISI Certified Heavy-Duty Power Cord"
+        ]
+      },
+      "orient-heater": {
+        key: "orient-heater",
+        title: "Orient Electric Room Heater",
+        price: 649,
+        mrp: 2599,
+        discount: "75% OFF",
+        img: "Orient%20room%20heater.webp",
+        desc: "2000W fan-assisted room heater with adjustable thermostat knob, two heat settings, and summer fan mode.",
+        specs: [
+          "Power: 1000W / 2000W Dual Heat + Cool Fan Mode",
+          "Adjustable Thermostat Temperature Control Knob",
+          "High-Speed Copper Motor for Quick Room Warming",
+          "Overheat Thermal Cut-Out Safety Protection",
+          "Lightweight Portable Body with Integrated Handle"
+        ]
+      },
+      "philips-iron": {
+        key: "philips-iron",
+        title: "Philips Heavyweight Dry Iron",
+        price: 349,
+        mrp: 1499,
+        discount: "77% OFF",
+        img: "shopping.webp",
+        desc: "1000W classic dry iron with golden non-stick soleplate, temperature control dial, and 360-degree swivel cord.",
+        specs: [
+          "Power: 1000W Fast Heating Element",
+          "Non-Stick Golden Soleplate for Smooth Gliding",
+          "Adjustable Fabric Temperature Control Dial",
+          "Button Groove Design for Easy Collar & Seam Ironing",
+          "1.8m 360° Swivel Cord with Indicator Light"
+        ]
+      }
+    };
+
+    const MAX_QTY_PER_ITEM = 5;
+    let cartMap = {};
+    let savedPhone = "";
+    let savedAddress = "";
+
+    function renderCardCartControl(key) {
+      const slot = document.querySelector(`.cart-slot[data-product-key="${key}"]`);
+      if (!slot) return;
+      const item = cartMap[key];
+
+      if (!item || item.qty <= 0) {
+        const meta = PRODUCT_DETAILS[key];
+        slot.innerHTML = `<button class="btn-cart" onclick="addToCart('${key}', '${meta.title.replace(/'/g, "\\'")}', ${meta.price})">+ Cart</button>`;
+      } else {
+        slot.innerHTML = `
+          <div class="qty-stepper">
+            <button type="button" class="qty-btn" onclick="changeQty('${key}', -1)">-</button>
+            <span class="qty-val">${item.qty}</span>
+            <button type="button" class="qty-btn" onclick="changeQty('${key}', 1)">+</button>
+          </div>
+        `;
+      }
+    }
+
+    function updateCartUI() {
+      const totalQty = Object.values(cartMap).reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cart-count").innerText = totalQty;
+      if (document.getElementById("step-cart").style.display !== "none") {
+        renderCartModalList();
+      }
+    }
+
+    function addToCart(key, name, price) {
+      if (!cartMap[key]) {
+        cartMap[key] = { key, name, price, qty: 1 };
+      } else if (cartMap[key].qty < MAX_QTY_PER_ITEM) {
+        cartMap[key].qty += 1;
+      }
+      renderCardCartControl(key);
+      updateCartUI();
+    }
+
+    function changeQty(key, delta) {
+      const item = cartMap[key];
+      if (!item) return;
+
+      const nextQty = item.qty + delta;
+      if (nextQty > MAX_QTY_PER_ITEM) return;
+      if (nextQty <= 0) {
+        delete cartMap[key];
+      } else {
+        item.qty = nextQty;
+      }
+
+      renderCardCartControl(key);
+      updateCartUI();
+    }
+
+    function renderCartModalList() {
+      const container = document.getElementById("cart-items-container");
+      const items = Object.values(cartMap).filter(i => i.qty > 0);
+      const total = items.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const checkoutBtn = document.getElementById("cart-checkout-btn");
+
+      document.getElementById("cart-step-total").innerText = `₹${total}`;
+
+      if (items.length === 0) {
+        container.innerHTML = `<div class="cart-empty-state">Your cart is empty. Add items using + Cart first.</div>`;
+        checkoutBtn.disabled = true;
+        checkoutBtn.innerText = "Add Item to Checkout";
+        return;
+      }
+
+      checkoutBtn.disabled = false;
+      checkoutBtn.innerText = `Checkout • ₹${total}`;
+
+      container.innerHTML = items.map(item => `
+        <div class="cart-row-item">
+          <div class="cart-row-info">
+            <div class="cart-row-title">${item.name}</div>
+            <div class="cart-row-sub">₹${item.price} × ${item.qty} = ₹${item.price * item.qty}</div>
+          </div>
+          <div class="cart-row-stepper">
+            <button type="button" onclick="changeQty('${item.key}', -1)">-</button>
+            <span>${item.qty}</span>
+            <button type="button" onclick="changeQty('${item.key}', 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openCartModal() {
+      renderCartModalList();
+      document.getElementById("step-cart").style.display = "block";
+      document.getElementById("step-address").style.display = "none";
+      document.getElementById("step-payment").style.display = "none";
+      document.getElementById("checkout-modal").style.display = "flex";
+    }
+
+    function proceedFromCartToAddress() {
+      const items = Object.values(cartMap).filter(i => i.qty > 0);
+      if (items.length === 0) return;
+      openAddressStepForItems(items);
+    }
+
+    function selectAndCheckout(key, name, price) {
+      if (!cartMap[key]) {
+        cartMap[key] = { key, name, price, qty: 1 };
+        renderCardCartControl(key);
+        updateCartUI();
+      }
+      const items = Object.values(cartMap).filter(i => i.qty > 0);
+      openAddressStepForItems(items);
+      document.getElementById("checkout-modal").style.display = "flex";
+    }
+
+    function getActiveCheckoutItems() {
+      return Object.values(cartMap).filter(item => item.qty > 0);
+    }
+
+    function updateUpiLinks(amount) {
+      const upiId = "yourupi@okaxis";
+      const baseQuery = `pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent("Flipkart Sale Store")}&am=${Number(amount)}&cu=INR&tn=${encodeURIComponent("Order Payment")}`;
+
+      document.getElementById("upi-generic").href = `upi://pay?${baseQuery}`;
+      document.getElementById("upi-gpay").href = `tez://upi/pay?${baseQuery}`;
+      document.getElementById("upi-phonepe").href = `phonepe://pay?${baseQuery}`;
+      document.getElementById("upi-paytm").href = `paytmmp://pay?${baseQuery}`;
+    }
+
+    function openAddressStepForItems(items) {
+      const amount = items.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const payBtn = document.getElementById("proceed-pay-btn");
+
+      const labels = items.map(i => `${i.name} × ${i.qty} (₹${i.price * i.qty})`).join(", ");
+      document.getElementById("selected-items-text").innerText = "Selected: " + labels;
+      document.getElementById("payable-amount").innerText = `₹${amount}`;
+      document.getElementById("pay-final-amount").innerText = `₹${amount}`;
+      payBtn.innerText = `Proceed to Pay ₹${amount}`;
+      payBtn.disabled = amount <= 0;
+
+      updateUpiLinks(amount);
+
+      if (savedPhone) document.getElementById("cust-phone").value = savedPhone;
+      if (savedAddress) document.getElementById("cust-address").value = savedAddress;
+      document.getElementById("cust-phone-error").innerText = "";
+      document.getElementById("cust-phone-error").classList.remove("show");
+
+      document.getElementById("step-cart").style.display = "none";
+      document.getElementById("step-address").style.display = "block";
+      document.getElementById("step-payment").style.display = "none";
+    }
+
+    function openProductDetail(productId) {
+      const item = PRODUCT_DETAILS[productId];
+      if (!item) return;
+
+      document.getElementById("detail-img").src = item.img;
+      document.getElementById("detail-badge").innerText = item.discount;
+      document.getElementById("detail-title").innerText = item.title;
+      document.getElementById("detail-price").innerText = `₹${item.price}`;
+      document.getElementById("detail-mrp").innerText = `₹${item.mrp}`;
+      document.getElementById("detail-desc").innerText = item.desc;
+
+      const specsUl = document.getElementById("detail-specs");
+      specsUl.innerHTML = item.specs.map(s => `<li>${s}</li>`).join("");
+
+      document.getElementById("detail-buy-btn").onclick = function () {
+        closeProductDetail();
+        selectAndCheckout(item.key, item.title, item.price);
+      };
+
+      document.getElementById("detail-cart-btn").onclick = function () {
+        addToCart(item.key, item.title, item.price);
+        closeProductDetail();
+      };
+
+      document.getElementById("product-detail-modal").style.display = "flex";
+    }
+
+    function closeProductDetail() {
+      document.getElementById("product-detail-modal").style.display = "none";
+    }
+
+    function openAddressModal() {
+      const phoneInput = document.getElementById("addr-only-phone");
+      phoneInput.value = savedPhone;
+      document.getElementById("addr-only-phone-error").innerText = "";
+      document.getElementById("addr-only-phone-error").classList.remove("show");
+      document.getElementById("addr-only-text").value = savedAddress;
+      document.getElementById("address-only-modal").style.display = "flex";
+    }
+
+    function closeAddressModal() {
+      document.getElementById("address-only-modal").style.display = "none";
+    }
+
+    function saveOnlyAddress(e) {
+      e.preventDefault();
+      const phoneInput = document.getElementById("addr-only-phone");
+      const addrInput = document.getElementById("addr-only-text");
+      if (!validateTenDigitPhone(phoneInput, "addr-only-phone-error")) return;
+      if (!addrInput.value.trim()) {
+        addrInput.focus();
+        return;
+      }
+
+      savedPhone = phoneInput.value.trim();
+      savedAddress = addrInput.value.trim();
+      document.getElementById("cust-phone").value = savedPhone;
+      document.getElementById("cust-address").value = savedAddress;
+      document.getElementById("header-address-preview").innerText = "HOME +91 " + savedPhone + " • " + savedAddress.slice(0, 18) + "...";
+      closeAddressModal();
+    }
+
+    function scrollToSale() {
+      document.getElementById("sale-section").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function closeCheckout() {
+      document.getElementById("checkout-modal").style.display = "none";
+    }
+
+    function goToPayment(e) {
+      e.preventDefault();
+      const items = getActiveCheckoutItems();
+      if (items.length === 0) return;
+      const amount = items.reduce((sum, item) => sum + item.price * item.qty, 0);
+      if (amount <= 0) return;
+
+      const phoneInput = document.getElementById("cust-phone");
+      const addrInput = document.getElementById("cust-address");
+      if (!validateTenDigitPhone(phoneInput, "cust-phone-error")) return;
+      if (!addrInput.value.trim()) {
+        addrInput.focus();
+        return;
+      }
+
+      savedPhone = phoneInput.value.trim();
+      savedAddress = addrInput.value.trim();
+      if (savedAddress) {
+        document.getElementById("header-address-preview").innerText = "HOME +91 " + savedPhone + " • " + savedAddress.slice(0, 18) + "...";
+      }
+
+      document.getElementById("pay-final-amount").innerText = `₹${amount}`;
+      updateUpiLinks(amount);
+
+      document.getElementById("step-address").style.display = "none";
+      document.getElementById("step-payment").style.display = "block";
+    }
+
+    function backToAddress() {
+      document.getElementById("step-payment").style.display = "none";
+      document.getElementById("step-address").style.display = "block";
+    }
+
+    function filterByCategory(category, btnEl) {
+      document.querySelectorAll(".cat-tab").forEach(t => t.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+
+      document.querySelectorAll(".item-card").forEach(card => {
+        if (category === "all" || card.dataset.category === category) {
+          card.style.display = "flex";
+        } else {
+          card.style.display = "none";
+        }
+      });
+    }
+
+    function filterProducts() {
+      const q = document.getElementById("search-input").value.toLowerCase().trim();
+      document.querySelectorAll(".item-card").forEach(card => {
+        const match = card.dataset.name.includes(q) || card.innerText.toLowerCase().includes(q);
+        card.style.display = match ? "flex" : "none";
+      });
+    }
+
+    function goToSlide(index) {
+      const track = document.getElementById("sale-carousel");
+      track.scrollTo({ left: index * track.clientWidth, behavior: "smooth" });
+    }
+
+    function syncCarouselDots() {
+      const track = document.getElementById("sale-carousel");
+      const dots = document.querySelectorAll("#carousel-dots .dot");
+      if (!track.clientWidth) return;
+      const idx = Math.round(track.scrollLeft / track.clientWidth);
+      dots.forEach((d, i) => d.classList.toggle("active", i === idx));
+    }
+  </script>
+</body>
+</html>
