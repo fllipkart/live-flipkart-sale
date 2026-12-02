@@ -636,7 +636,7 @@
       <div class="search-row">
         <div class="search-input-wrap">
           <i class="fa-solid fa-magnifying-glass"></i>
-          <input id="search-input" type="text" inputmode="text" placeholder="Search earbuds, power bank, cable, heater, iron..." oninput="filterProducts()" />
+          <input id="search-input" type="text" inputmode="text" placeholder="Search earbuds, power bank, cooker set, heater, iron..." oninput="filterProducts()" />
         </div>
         <button class="scan-btn" onclick="openCartModal()" title="Open Cart">
           <i class="fa-solid fa-qrcode"></i>
@@ -924,6 +924,25 @@
               <button class="btn-buy" onclick="selectAndCheckout('cable-65w', '65W SuperDart Fast Data Cable', 179)">Buy Now</button>
               <div class="cart-slot" data-product-key="cable-65w">
                 <button class="btn-cart" onclick="addToCart('cable-65w', '65W SuperDart Fast Data Cable', 179)">+ Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3-PIECE PRESSURE COOKER SET -->
+          <div class="item-card" data-category="appliances" data-name="3 piece pressure cooker set kitchen cookware">
+            <div class="img-box" onclick="openProductDetail('cooker-3pc-set')">
+              <img src="41yLJ0-IClL-_SX300_SY300_QL70_FMwebp_.jpg" alt="3-Piece Pressure Cooker Set" />
+              <span class="min-tag">74% OFF</span>
+            </div>
+            <p class="item-title" onclick="openProductDetail('cooker-3pc-set')">3-Piece Pressure Cooker Set</p>
+            <div class="price-row">
+              <span class="now-price">₹499</span>
+              <span class="mrp">₹1,899</span>
+            </div>
+            <div class="card-btns">
+              <button class="btn-buy" onclick="selectAndCheckout('cooker-3pc-set', '3-Piece Pressure Cooker Set', 499)">Buy Now</button>
+              <div class="cart-slot" data-product-key="cooker-3pc-set">
+                <button class="btn-cart" onclick="addToCart('cooker-3pc-set', '3-Piece Pressure Cooker Set', 499)">+ Cart</button>
               </div>
             </div>
           </div>
@@ -1443,6 +1462,22 @@
           "Thick Pure Copper Core for Zero Power Loss",
           "Built-in Smart E-Marker Overheat Protection Chip",
           "1 Meter Flexible & Durable TPE Jacket"
+        ]
+      },
+      "cooker-3pc-set": {
+        key: "cooker-3pc-set",
+        title: "3-Piece Pressure Cooker Set",
+        price: 499,
+        mrp: 1899,
+        discount: "74% OFF",
+        img: "41yLJ0-IClL-_SX300_SY300_QL70_FMwebp_.jpg",
+        desc: "Complete 3-piece kitchen cooker combo featuring two pressure cookers and a multi-purpose cooking pan for daily meals.",
+        specs: [
+          "Includes: 2 Pressure Cookers + 1 Open Cooking Pan (3-Piece Set)",
+          "Heavy-Gauge Aluminium Body for Fast, Even Heat Distribution",
+          "Precision Pressure Regulator Whistle & Safety Valve System",
+          "Ergonomic Heat-Resistant Bakelite Handles for Safe Grip",
+          "Ideal for Daily Dal, Rice, Sabzi, Boiling & Steaming"
         ]
       },
       "prestige-chulha": {
